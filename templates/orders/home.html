@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная - Логистическая система{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="jumbotron bg-primary text-white rounded p-5 mb-4">
+            <h1 class="display-4">
+                <i class="bi bi-truck"></i> Добро пожаловать в логистическую систему!
+            </h1>
+            <p class="lead">
+                Управляйте доставками грузов быстро и эффективно. 
+                Создавайте заявки, отслеживайте статус доставки и управляйте логистическими процессами.
+            </p>
+            {% if not user.is_authenticated %}
+                <a class="btn btn-light btn-lg" href="{% url 'register' %}" role="button">
+                    <i class="bi bi-person-plus"></i> Начать работу
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-plus-circle text-primary" style="font-size: 3rem;"></i>
+                <h5 class="card-title mt-3">Создание заявок</h5>
+                <p class="card-text">
+                    Создавайте заявки на доставку грузов с указанием всех необходимых деталей.
+                </p>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'order_create' %}" class="btn btn-primary">
+                        <i class="bi bi-plus"></i> Создать заявку
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-list-ul text-success" style="font-size: 3rem;"></i>
+                <h5 class="card-title mt-3">Отслеживание</h5>
+                <p class="card-text">
+                    Отслеживайте статус ваших заявок в реальном времени.
+                </p>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'order_list' %}" class="btn btn-success">
+                        <i class="bi bi-eye"></i> Мои заявки
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-gear text-warning" style="font-size: 3rem;"></i>
+                <h5 class="card-title mt-3">Управление</h5>
+                <p class="card-text">
+                    Администраторы могут управлять всеми заявками и их статусами.
+                </p>
+                {% if user.is_authenticated and user.is_admin %}
+                    <a href="{% url 'admin_order_list' %}" class="btn btn-warning">
+                        <i class="bi bi-gear"></i> Управление
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if user.is_authenticated %}
+<div class="row mt-5">
+    <div class="col-12">
+        <h3>Статистика</h3>
+        <div class="row">
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">{{ user.orders.count }}</h5>
+                        <p class="card-text">Всего заявок</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">{{ delivered_count }}</h5>
+                        <p class="card-text">Доставлено</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-warning">{{ processing_count }}</h5>
+                        <p class="card-text">В обработке</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-info">{{ in_transit_count }}</h5>
+                        <p class="card-text">В пути</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

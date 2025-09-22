@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+
+{% block title %}Заявка #{{ order.id }} - Администрирование{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="bi bi-file-text"></i> Заявка #{{ order.id }}</h2>
+            <div>
+                <span class="badge bg-{{ order.get_status_display_class }} fs-6">
+                    {{ order.get_status_display }}
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="text-primary mb-0">
+                            <i class="bi bi-person"></i> Отправитель
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Имя:</strong> {{ order.sender_name }}</p>
+                        <p><strong>Телефон:</strong> {{ order.sender_phone }}</p>
+                        <p><strong>Адрес отправки:</strong><br>{{ order.pickup_address }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="text-success mb-0">
+                            <i class="bi bi-person-check"></i> Получатель
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Имя:</strong> {{ order.recipient_name }}</p>
+                        <p><strong>Телефон:</strong> {{ order.recipient_phone }}</p>
+                        <p><strong>Адрес доставки:</strong><br>{{ order.delivery_address }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="text-warning mb-0">
+                            <i class="bi bi-box"></i> Информация о грузе
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Вес:</strong> {{ order.cargo_weight }} кг</p>
+                        <p><strong>Описание:</strong><br>{{ order.cargo_description }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="text-info mb-0">
+                            <i class="bi bi-info-circle"></i> Информация о заявке
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Статус:</strong> 
+                            <span class="badge bg-{{ order.get_status_display_class }}">
+                                {{ order.get_status_display }}
+                            </span>
+                        </p>
+                        <p><strong>Дата создания:</strong> {{ order.created_at|date:"d.m.Y H:i" }}</p>
+                        <p><strong>Последнее обновление:</strong> {{ order.updated_at|date:"d.m.Y H:i" }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="text-secondary mb-0">
+                    <i class="bi bi-person-circle"></i> Информация о клиенте
+                </h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Имя:</strong> {{ order.client.get_full_name|default:order.client.username }}</p>
+                <p><strong>Email:</strong> {{ order.client.email }}</p>
+                <p><strong>Телефон:</strong> {{ order.client.phone|default:"Не указан" }}</p>
+                <p><strong>Роль:</strong> 
+                    <span class="badge bg-{% if order.client.is_admin %}warning{% else %}primary{% endif %}">
+                        {{ order.client.get_role_display }}
+                    </span>
+                </p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h5 class="text-danger mb-0">
+                    <i class="bi bi-gear"></i> Управление статусом
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="{{ form.status.id_for_label }}" class="form-label">Статус заявки</label>
+                        {{ form.status }}
+                        {% if form.status.errors %}
+                            <div class="text-danger">
+                                {% for error in form.status.errors %}
+                                    <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-check"></i> Обновить статус
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between">
+            <a href="{% url 'admin_order_list' %}" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Назад к списку
+            </a>
+            <div>
+                <a href="{% url 'admin_order_list' %}?status={{ order.status }}" class="btn btn-outline-primary">
+                    <i class="bi bi-filter"></i> Показать похожие
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+

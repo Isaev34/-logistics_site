@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}Заявка #{{ order.id }} - Логистическая система{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="bi bi-file-text"></i> Заявка #{{ order.id }}</h2>
+            <div>
+                <span class="badge bg-{{ order.get_status_display_class }} fs-6">
+                    {{ order.get_status_display }}
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="text-primary mb-0">
+                    <i class="bi bi-person"></i> Отправитель
+                </h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Имя:</strong> {{ order.sender_name }}</p>
+                <p><strong>Телефон:</strong> {{ order.sender_phone }}</p>
+                <p><strong>Адрес отправки:</strong><br>{{ order.pickup_address }}</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="text-success mb-0">
+                    <i class="bi bi-person-check"></i> Получатель
+                </h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Имя:</strong> {{ order.recipient_name }}</p>
+                <p><strong>Телефон:</strong> {{ order.recipient_phone }}</p>
+                <p><strong>Адрес доставки:</strong><br>{{ order.delivery_address }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="text-warning mb-0">
+                    <i class="bi bi-box"></i> Информация о грузе
+                </h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Вес:</strong> {{ order.cargo_weight }} кг</p>
+                <p><strong>Описание:</strong><br>{{ order.cargo_description }}</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="text-info mb-0">
+                    <i class="bi bi-info-circle"></i> Информация о заявке
+                </h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Статус:</strong> 
+                    <span class="badge bg-{{ order.get_status_display_class }}">
+                        {{ order.get_status_display }}
+                    </span>
+                </p>
+                <p><strong>Дата создания:</strong> {{ order.created_at|date:"d.m.Y H:i" }}</p>
+                <p><strong>Последнее обновление:</strong> {{ order.updated_at|date:"d.m.Y H:i" }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between">
+            <a href="{% url 'order_list' %}" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Назад к списку
+            </a>
+            <div>
+                <a href="{% url 'order_create' %}" class="btn btn-primary">
+                    <i class="bi bi-plus"></i> Создать новую заявку
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+
